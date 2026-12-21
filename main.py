@@ -2,6 +2,8 @@
 
 import notes
 
+FICHIER = "classe.json"
+
 MENU = """
 ===== Gestionnaire de notes =====
 1. Ajouter un étudiant
@@ -9,6 +11,7 @@ MENU = """
 3. Ajouter une note
 4. Afficher les étudiants et leurs moyennes
 5. Statistiques de la classe
+6. Sauvegarder
 0. Quitter
 """
 
@@ -37,7 +40,8 @@ def afficher_statistiques(classe):
 
 
 def main():
-    classe = {}
+    classe = notes.charger(FICHIER)
+    print(f"{len(classe)} étudiant(s) chargé(s).")
     while True:
         print(MENU)
         choix = input("Votre choix : ").strip()
@@ -60,8 +64,12 @@ def main():
             afficher_classe(classe)
         elif choix == "5":
             afficher_statistiques(classe)
+        elif choix == "6":
+            notes.sauvegarder(classe, FICHIER)
+            print(f"Classe enregistrée dans {FICHIER}.")
         elif choix == "0":
-            print("Au revoir !")
+            notes.sauvegarder(classe, FICHIER)
+            print("Données enregistrées. Au revoir !")
             break
         else:
             print("Choix invalide.")

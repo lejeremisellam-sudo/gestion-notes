@@ -1,5 +1,8 @@
 """Fonctions de gestion des étudiants et de leurs notes."""
 
+import json
+import os
+
 
 def ajouter_etudiant(classe, nom):
     """Ajoute un étudiant (sans note) à la classe. Renvoie False s'il existe déjà."""
@@ -55,3 +58,17 @@ def classement(classe):
     """Liste des (nom, moyenne) triée de la meilleure à la moins bonne moyenne."""
     resultats = [(nom, moyenne(n)) for nom, n in classe.items() if n]
     return sorted(resultats, key=lambda r: r[1], reverse=True)
+
+
+def sauvegarder(classe, chemin):
+    """Enregistre la classe dans un fichier JSON."""
+    with open(chemin, "w", encoding="utf-8") as f:
+        json.dump(classe, f, ensure_ascii=False, indent=2)
+
+
+def charger(chemin):
+    """Charge la classe depuis un fichier JSON (classe vide si le fichier n'existe pas)."""
+    if not os.path.exists(chemin):
+        return {}
+    with open(chemin, encoding="utf-8") as f:
+        return json.load(f)
