@@ -37,20 +37,33 @@ a fait l'objet d'un ou plusieurs commits.
 
 ```
 gestion-notes/
-├── main.py         # programme principal (menu)
-├── notes.py        # fonctions de gestion des étudiants et des notes
-├── test_notes.py   # tests unitaires
+├── src/
+│   ├── main.py         # programme principal (menu)
+│   ├── notes.py        # fonctions de gestion des étudiants et des notes
+│   └── test_notes.py   # tests unitaires
 └── README.md
 ```
 
-## Utilisation
+## Ouvrir et exécuter le projet
 
-```bash
-python main.py
-```
+Prérequis : Python 3.8 ou plus récent (aucune installation de bibliothèque nécessaire).
 
-Lancer les tests :
+1. Récupérer le projet :
+   ```bash
+   git clone https://github.com/lejeremisellam-sudo/gestion-notes.git
+   cd gestion-notes/src
+   ```
+2. Lancer le programme :
+   ```bash
+   python main.py
+   ```
+   Un menu s'affiche : taper le numéro d'une action puis Entrée. Les données sont enregistrées
+   dans `classe.json` (dans le dossier `src/`) en quittant avec `0`.
+3. Lancer les tests unitaires (depuis `src/`) :
+   ```bash
+   python -m unittest -v
+   ```
 
-```bash
-python -m unittest -v
-```
+## Version rendue
+
+La version rendue pour le TP correspond au tag **`v1.0`** du dépôt.
