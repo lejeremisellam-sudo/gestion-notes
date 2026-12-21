@@ -16,6 +16,16 @@ MENU = """
 """
 
 
+def demander_note():
+    """Demande une note à l'utilisateur jusqu'à obtenir un nombre valide."""
+    while True:
+        saisie = input("Note (sur 20) : ").replace(",", ".")
+        try:
+            return float(saisie)
+        except ValueError:
+            print("Veuillez entrer un nombre (ex : 14.5).")
+
+
 def afficher_classe(classe):
     if not classe:
         print("Aucun étudiant pour l'instant.")
@@ -45,34 +55,36 @@ def main():
     while True:
         print(MENU)
         choix = input("Votre choix : ").strip()
-        if choix == "1":
-            nom = input("Nom de l'étudiant : ")
-            if notes.ajouter_etudiant(classe, nom):
-                print("Étudiant ajouté.")
+        try:
+            if choix == "1":
+                nom = input("Nom de l'étudiant : ")
+                if notes.ajouter_etudiant(classe, nom):
+                    print("Étudiant ajouté.")
+                else:
+                    print("Cet étudiant existe déjà.")
+            elif choix == "2":
+                nom = input("Nom de l'étudiant : ").strip()
+                print("Étudiant supprimé." if notes.supprimer_etudiant(classe, nom)
+                      else "Étudiant introuvable.")
+            elif choix == "3":
+                nom = input("Nom de l'étudiant : ").strip()
+                notes.ajouter_note(classe, nom, demander_note())
+                print("Note ajoutée.")
+            elif choix == "4":
+                afficher_classe(classe)
+            elif choix == "5":
+                afficher_statistiques(classe)
+            elif choix == "6":
+                notes.sauvegarder(classe, FICHIER)
+                print(f"Classe enregistrée dans {FICHIER}.")
+            elif choix == "0":
+                notes.sauvegarder(classe, FICHIER)
+                print("Données enregistrées. Au revoir !")
+                break
             else:
-                print("Cet étudiant existe déjà.")
-        elif choix == "2":
-            nom = input("Nom de l'étudiant : ").strip()
-            print("Étudiant supprimé." if notes.supprimer_etudiant(classe, nom)
-                  else "Étudiant introuvable.")
-        elif choix == "3":
-            nom = input("Nom de l'étudiant : ").strip()
-            note = float(input("Note (sur 20) : "))
-            notes.ajouter_note(classe, nom, note)
-            print("Note ajoutée.")
-        elif choix == "4":
-            afficher_classe(classe)
-        elif choix == "5":
-            afficher_statistiques(classe)
-        elif choix == "6":
-            notes.sauvegarder(classe, FICHIER)
-            print(f"Classe enregistrée dans {FICHIER}.")
-        elif choix == "0":
-            notes.sauvegarder(classe, FICHIER)
-            print("Données enregistrées. Au revoir !")
-            break
-        else:
-            print("Choix invalide.")
+                print("Choix invalide.")
+        except (KeyError, ValueError) as erreur:
+            print(f"Erreur : {erreur.args[0]}")
 
 
 if __name__ == "__main__":
