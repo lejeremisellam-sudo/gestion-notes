@@ -7,7 +7,8 @@ MENU = """
 1. Ajouter un étudiant
 2. Supprimer un étudiant
 3. Ajouter une note
-4. Afficher les étudiants
+4. Afficher les étudiants et leurs moyennes
+5. Statistiques de la classe
 0. Quitter
 """
 
@@ -17,7 +18,22 @@ def afficher_classe(classe):
         print("Aucun étudiant pour l'instant.")
         return
     for nom, liste in sorted(classe.items()):
-        print(f"- {nom} : {liste}")
+        moy = notes.moyenne(liste)
+        texte_moy = f"{moy}/20" if moy is not None else "pas de note"
+        print(f"- {nom} : {liste} -> moyenne {texte_moy}")
+
+
+def afficher_statistiques(classe):
+    moy = notes.moyenne_classe(classe)
+    if moy is None:
+        print("Pas encore de notes.")
+        return
+    nom, meilleure = notes.meilleur_etudiant(classe)
+    print(f"Moyenne de la classe : {moy}/20")
+    print(f"Meilleur étudiant : {nom} ({meilleure}/20)")
+    print("Classement :")
+    for rang, (n, m) in enumerate(notes.classement(classe), start=1):
+        print(f"  {rang}. {n} - {m}/20")
 
 
 def main():
@@ -42,6 +58,8 @@ def main():
             print("Note ajoutée.")
         elif choix == "4":
             afficher_classe(classe)
+        elif choix == "5":
+            afficher_statistiques(classe)
         elif choix == "0":
             print("Au revoir !")
             break

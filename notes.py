@@ -27,3 +27,31 @@ def ajouter_note(classe, nom, note):
     if not 0 <= note <= 20:
         raise ValueError("La note doit être comprise entre 0 et 20.")
     classe[nom].append(note)
+
+
+def moyenne(notes):
+    """Moyenne d'une liste de notes (None si la liste est vide)."""
+    if not notes:
+        return None
+    return round(sum(notes) / len(notes), 2)
+
+
+def moyenne_classe(classe):
+    """Moyenne des moyennes des étudiants qui ont au moins une note."""
+    moyennes = [moyenne(n) for n in classe.values() if n]
+    return moyenne(moyennes)
+
+
+def meilleur_etudiant(classe):
+    """Renvoie (nom, moyenne) de l'étudiant ayant la meilleure moyenne."""
+    notes_valides = {nom: moyenne(n) for nom, n in classe.items() if n}
+    if not notes_valides:
+        return None
+    nom = max(notes_valides, key=notes_valides.get)
+    return nom, notes_valides[nom]
+
+
+def classement(classe):
+    """Liste des (nom, moyenne) triée de la meilleure à la moins bonne moyenne."""
+    resultats = [(nom, moyenne(n)) for nom, n in classe.items() if n]
+    return sorted(resultats, key=lambda r: r[1], reverse=True)
